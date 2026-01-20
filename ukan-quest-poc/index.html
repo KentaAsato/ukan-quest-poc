@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>うかんクエスト 〜有漢町の謎を解け〜</title>
+  <meta name="description" content="高梁市有漢町の歴史・特産品を楽しく学べるクイズ＆カード収集ゲーム">
+  <link rel="stylesheet" href="style.css">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&family=Noto+Serif+JP:wght@700&family=Zen+Antique+Soft&family=Russo+One&display=swap"
+    rel="stylesheet">
+</head>
+
+<body>
+  <div id="app">
+    <!-- トップ画面 -->
+    <section id="screen-top" class="screen active">
+      <div class="top-container">
+        <div class="logo-area">
+          <h1 class="main-title">
+            <span class="title-sub">〜有漢町の謎を解け〜</span>
+            <span class="title-main">うかんクエスト</span>
+          </h1>
+          <div class="stone-windmill-container">
+            <div class="windmill-blade">💠</div>
+            <div class="windmill-base">🪨</div>
+          </div>
+        </div>
+        <p class="description">有漢の名産「清水白桃」や「ピオーネ」、<br>地元で愛される「お好み焼き」の秘密を解き明かせ！<br>全問正解で特産品カードをゲット！</p>
+
+        <div class="rule-list">
+          <h3>📜 クエストのルール</h3>
+          <ul>
+            <li>全10問からランダムに4問出題</li>
+            <li>4問全問正解でガチャに挑戦！</li>
+            <li>全3種類のカードコンプリートを目指そう</li>
+          </ul>
+        </div>
+        <button id="btn-start" class="btn-primary pulse">
+          <span>クイズスタート</span>
+        </button>
+        <button id="btn-collection-top" class="btn-secondary">
+          <span>コレクションを見る</span>
+        </button>
+        <div class="card-count">
+          <span id="collected-count">0</span> / 3 カード獲得済み
+        </div>
+      </div>
+    </section>
+
+    <!-- クイズ画面 -->
+    <section id="screen-quiz" class="screen">
+      <div class="quiz-header">
+        <div class="quiz-progress">
+          <span id="quiz-current">1</span> / <span id="quiz-total">10</span>
+        </div>
+        <div class="quiz-score">正解: <span id="quiz-score">0</span></div>
+      </div>
+      <div class="quiz-container">
+        <div class="quiz-card">
+          <p id="quiz-question" class="quiz-question"></p>
+        </div>
+        <div id="quiz-choices" class="quiz-choices"></div>
+        <div id="quiz-result" class="quiz-result hidden">
+          <div class="result-icon"></div>
+          <p class="result-text"></p>
+          <p id="quiz-explanation" class="quiz-explanation"></p>
+          <button id="btn-next" class="btn-primary">次の問題へ</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 結果発表画面 -->
+    <section id="screen-result" class="screen">
+      <div class="result-container">
+        <h2 class="result-title">クイズ結果</h2>
+        <div class="score-display">
+          <div class="score-circle">
+            <span id="final-score" class="score-number">0</span>
+            <span class="score-label">/ 4問正解</span>
+          </div>
+        </div>
+        <div id="gacha-reward" class="gacha-reward">
+          <p class="reward-text">ガチャ <span id="gacha-count">0</span> 回獲得！</p>
+        </div>
+        <button id="btn-gacha" class="btn-primary glow">ガチャを引く</button>
+        <button id="btn-skip-gacha" class="btn-secondary hidden">スキップ</button>
+      </div>
+    </section>
+
+    <!-- ガチャ演出画面 -->
+    <section id="screen-gacha" class="screen">
+      <div class="gacha-container">
+        <div id="gacha-animation" class="gacha-animation">
+          <div class="gacha-machine">
+            <div class="gacha-ball"></div>
+          </div>
+        </div>
+        <div id="gacha-reveal" class="gacha-reveal hidden">
+          <div class="card-reveal">
+            <div id="revealed-card" class="card-display">
+              <div class="card-rarity"></div>
+              <div class="card-image"></div>
+              <div class="card-name"></div>
+            </div>
+          </div>
+          <p id="gacha-message" class="gacha-message"></p>
+          <div class="gacha-remaining">
+            残り <span id="gacha-remaining">0</span> 回
+          </div>
+          <button id="btn-next-gacha" class="btn-primary">次のガチャ</button>
+          <button id="btn-finish-gacha" class="btn-secondary hidden">結果を見る</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- コレクション画面 -->
+    <section id="screen-collection" class="screen">
+      <div class="collection-header">
+        <h2>カードコレクション</h2>
+        <div class="collection-progress">
+          <span id="collection-count">0</span> / 3 枚
+        </div>
+      </div>
+      <div id="collection-grid" class="collection-grid"></div>
+      <div id="complete-banner" class="complete-banner hidden">
+        🎉 コンプリート達成！限定壁紙をゲット！
+      </div>
+      <button id="btn-back-top" class="btn-secondary">トップに戻る</button>
+    </section>
+
+    <!-- カード詳細モーダル -->
+    <div id="modal-card" class="modal hidden">
+      <div class="modal-content">
+        <button class="modal-close">&times;</button>
+        <div id="modal-card-content" class="modal-card-content"></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="data/config.js"></script>
+  <script src="data/quiz_data.js"></script>
+  <script src="data/card_data.js"></script>
+  <script src="app.js"></script>
+</body>
+
+</html>
